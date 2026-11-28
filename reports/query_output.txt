@@ -1,0 +1,131 @@
+
+======================================================================
+01_intro_queries.sql
+======================================================================
+
+-- statement 1 (10 rows) --
+name | date | year
+British Grand Prix | 2021-07-18 | 2021
+British Grand Prix | 2020-08-02 | 2020
+British Grand Prix | 2019-07-14 | 2019
+British Grand Prix | 2018-07-08 | 2018
+British Grand Prix | 2017-07-16 | 2017
+British Grand Prix | 2016-07-10 | 2016
+British Grand Prix | 2015-07-05 | 2015
+British Grand Prix | 2014-07-06 | 2014
+British Grand Prix | 2013-06-30 | 2013
+British Grand Prix | 2012-07-08 | 2012
+
+-- statement 2 (3 rows) --
+driverId | forename | surname | nationality | dob
+23 | Ralf | Schumacher | German | 1975-06-30
+30 | Michael | Schumacher | German | 1969-01-03
+854 | Mick | Schumacher | German | 1999-03-22
+
+-- statement 3 (13 rows) --
+round | race_name | driver | constructor
+1 | Bahrain Grand Prix | Lewis Hamilton | Mercedes
+2 | Emilia Romagna Grand Prix | Max Verstappen | Red Bull
+3 | Portuguese Grand Prix | Lewis Hamilton | Mercedes
+4 | Spanish Grand Prix | Lewis Hamilton | Mercedes
+5 | Monaco Grand Prix | Max Verstappen | Red Bull
+6 | Azerbaijan Grand Prix | Sergio Pérez | Red Bull
+7 | French Grand Prix | Max Verstappen | Red Bull
+8 | Styrian Grand Prix | Max Verstappen | Red Bull
+9 | Austrian Grand Prix | Max Verstappen | Red Bull
+10 | British Grand Prix | Lewis Hamilton | Mercedes
+
+-- statement 4 (10 rows) --
+circuit | races_held
+Autodromo Nazionale di Monza | 71
+Circuit de Monaco | 67
+Silverstone Circuit | 56
+Circuit de Spa-Francorchamps | 54
+Nürburgring | 41
+Circuit Gilles Villeneuve | 40
+Autódromo José Carlos Pace | 38
+Hockenheimring | 37
+Hungaroring | 36
+Suzuka Circuit | 32
+
+-- statement 5 (29 rows) --
+name | nationality
+Toro Rosso | Italian
+Ferrari | Italian
+Minardi | Italian
+Benetton | Italian
+Forti | Italian
+Dallara | Italian
+Fondmetal | Italian
+Andrea Moda | Italian
+Lambo | Italian
+Coloni | Italian
+
+======================================================================
+02_advanced_queries.sql
+======================================================================
+
+-- statement 1 (10 rows) --
+year | race | driver | points | points_rank
+2021 | Bahrain Grand Prix | Lewis Hamilton | 25.0 | 1
+2021 | Bahrain Grand Prix | Max Verstappen | 18.0 | 2
+2021 | Bahrain Grand Prix | Valtteri Bottas | 16.0 | 3
+2021 | Bahrain Grand Prix | Lando Norris | 12.0 | 4
+2021 | Bahrain Grand Prix | Sergio Pérez | 10.0 | 5
+2021 | Bahrain Grand Prix | Charles Leclerc | 8.0 | 6
+2021 | Bahrain Grand Prix | Daniel Ricciardo | 6.0 | 7
+2021 | Bahrain Grand Prix | Carlos Sainz | 4.0 | 8
+2021 | Bahrain Grand Prix | Yuki Tsunoda | 2.0 | 9
+2021 | Bahrain Grand Prix | Lance Stroll | 1.0 | 10
+
+-- statement 2 (26 rows) --
+round | race_name | driver | points | cumulative_points
+1 | Bahrain Grand Prix | Lewis Hamilton | 25.0 | 25.0
+2 | Emilia Romagna Grand Prix | Lewis Hamilton | 19.0 | 44.0
+3 | Portuguese Grand Prix | Lewis Hamilton | 25.0 | 69.0
+4 | Spanish Grand Prix | Lewis Hamilton | 25.0 | 94.0
+5 | Monaco Grand Prix | Lewis Hamilton | 7.0 | 101.0
+6 | Azerbaijan Grand Prix | Lewis Hamilton | 0.0 | 101.0
+7 | French Grand Prix | Lewis Hamilton | 18.0 | 119.0
+8 | Styrian Grand Prix | Lewis Hamilton | 19.0 | 138.0
+9 | Austrian Grand Prix | Lewis Hamilton | 12.0 | 150.0
+10 | British Grand Prix | Lewis Hamilton | 27.0 | 177.0
+
+-- statement 3 (10 rows) --
+constructor | avg_finish_position | races_entered
+Mercedes | 5.85 | 498
+Red Bull | 7.93 | 634
+Ferrari | 8.39 | 2285
+BMW Sauber | 8.92 | 140
+Brabham-Repco | 8.92 | 77
+McLaren-Ford | 8.93 | 87
+McLaren | 9.61 | 1769
+Lotus-Ford | 9.9 | 128
+Benetton | 10.16 | 520
+Matra | 10.46 | 71
+
+-- statement 4 (15 rows) --
+year | champion | total_points | wins_that_season
+2021 | Max Verstappen | 224.5 | 7
+2020 | Lewis Hamilton | 347.0 | 11
+2019 | Lewis Hamilton | 413.0 | 11
+2018 | Lewis Hamilton | 408.0 | 11
+2017 | Lewis Hamilton | 363.0 | 9
+2016 | Nico Rosberg | 385.0 | 9
+2015 | Lewis Hamilton | 381.0 | 10
+2014 | Lewis Hamilton | 384.0 | 11
+2013 | Sebastian Vettel | 397.0 | 13
+2012 | Sebastian Vettel | 281.0 | 5
+
+-- statement 5 (12 rows) --
+year | constructor | wins | change_from_prior_year
+1954 | Mercedes | 4 | None
+1955 | Mercedes | 5 | 1
+2012 | Mercedes | 1 | -4
+2013 | Mercedes | 3 | 2
+2014 | Mercedes | 16 | 13
+2015 | Mercedes | 16 | 0
+2016 | Mercedes | 19 | 3
+2017 | Mercedes | 12 | -7
+2018 | Mercedes | 11 | -1
+2019 | Mercedes | 15 | 4
